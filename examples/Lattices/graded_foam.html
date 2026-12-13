@@ -1,0 +1,553 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Graded Laguerre foam &mdash; microgen 2.0.0b1</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/jupyter-sphinx.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/thebelab.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=df163c86" />
+
+  
+    <link rel="canonical" href="https://3mah.github.io/microgen-docs/examples/Lattices/graded_foam.html"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=391fd9ae"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/thebelab-helper.js"></script>
+      <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Honeycomb" href="honeycomb.html" />
+    <link rel="prev" title="Custom auxetic lattice" href="custom_auxetic_lattice.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #24445C" >
+
+          
+          
+          <a href="../../index.html">
+            
+              <img src="../../_static/microgen.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<p style="padding: 0.5em 1.618em; margin-bottom: 0;">
+  <a href="https://3mah.github.io/" style="color: #d9d9d9; font-weight: bold; text-decoration: none;">
+    &larr; Back to 3MAH
+  </a>
+</p>
+<hr style="border-color: #4e4e4e; margin: 0.5em 1.618em;">
+
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Overview.html">Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Overview.html#brief-examples">Brief examples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../Install.html">Install</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Install.html#core-or-cad-install">Core or CAD install</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Install.html#development-install">Development install</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../quick_start.html">Quick-Start Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../quick_start.html#first-steps">First Steps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quick_start.html#creating-a-basic-tpms-shape">Creating a Basic TPMS Shape</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quick_start.html#tpms-part-types">TPMS Part Types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quick_start.html#creating-basic-shapes">Creating Basic Shapes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quick_start.html#generating-cad-geometry">Generating CAD Geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quick_start.html#exporting-results">Exporting Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quick_start.html#implicit-geometry-files">Implicit geometry files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quick_start.html#next-steps">Next Steps</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorials.html">Tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials.html#basic-shapes">Basic Shapes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials.html#box">Box</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials.html#sphere">Sphere</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials.html#cylinder">Cylinder</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials.html#ellipsoid">Ellipsoid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials.html#capsule">Capsule</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials.html#extruded-polygon">Extruded Polygon</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials.html#tpms-surfaces">TPMS Surfaces</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials.html#available-surface-functions">Available Surface Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials.html#tpms-examples">TPMS Examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials.html#using-density-instead-of-offset">Using Density Instead of Offset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials.html#spherical-tpms">Spherical TPMS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials.html#cylindrical-tpms">Cylindrical TPMS</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials.html#d-operations">3D Operations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials.html#transforms">Transforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials.html#repeat">Repeat</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials.html#raster">Raster</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials.html#meshing">Meshing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials.html#regular-mesh-with-gmsh">Regular Mesh with Gmsh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials.html#periodic-mesh">Periodic Mesh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tutorials.html#remeshing-with-mmg">Remeshing with Mmg</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials.html#further-resources">Further Resources</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Examples</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Examples</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../index.html#basic-shapes">Basic shapes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../BasicShapes/platonic_solids.html">Platonic solids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../BasicShapes/shapes.html">Basic shapes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../index.html#triply-periodic-minimal-surfaces-tpms">Triply periodic minimal surfaces (TPMS)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../TPMS/coordinate_frames.html">Spherical, cylindrical and swept frames</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../TPMS/cylindrical.html">Cylindrical gyroid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../TPMS/cylindrical_graded.html">Radially graded cylindrical gyroid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../TPMS/cylindrical_rotated.html">Rotated cylindrical gyroid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../TPMS/fischer_koch_s.html">Fischer-Koch S surface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../TPMS/graded_cell_size.html">Cell size grading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../TPMS/graded_cell_type.html">Morphing between TPMS types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../TPMS/graded_density.html">Density grading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../TPMS/gyroid.html">Gyroid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../TPMS/infill_bunny.html">Gyroid infill of a mesh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../TPMS/infill_graded_distance.html">Infill graded by the distance to the surface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../TPMS/infill_gyroid.html">Gyroid infilled by a gyroid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../TPMS/spherical.html">Spherical gyroid shell</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../TPMS/tpms_shell.html">Gyroid in a shell</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../TPMS/tpms_sphere.html">Spherical gyroid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../TPMS/tpms_surfaces.html">Available TPMS</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../index.html#spinodoids">Spinodoids</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Spinodoids/spinodoid.html">Spinodoid</a></li>
+</ul>
+</li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html#lattices">Lattices</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="custom_auxetic_lattice.html">Custom auxetic lattice</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Graded Laguerre foam</a></li>
+<li class="toctree-l3"><a class="reference internal" href="honeycomb.html">Honeycomb</a></li>
+<li class="toctree-l3"><a class="reference internal" href="octet_truss.html">Periodic octet-truss mesh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="periodic_foam.html">Periodic foams from packed spheres</a></li>
+<li class="toctree-l3"><a class="reference internal" href="preset_lattices.html">Preset strut lattices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="voronoi_foam.html">Open-cell Voronoi foam</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../index.html#implicit-workflow">Implicit workflow</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ImplicitShapes/gyroid_implicit_phase.html">Gyroid as an implicit Phase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ImplicitShapes/implicit_booleans.html">Boolean operations on implicit fields</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../index.html#particle-and-fibre-rves">Particle and fibre RVEs</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../RVE/fibres_rve.html">Periodic RVE of short fibres</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../RVE/spheres_rve.html">Periodic RVE of spheres</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../index.html#d-operations">3D operations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../3Doperations/raster_ellipsoid.html">Rasterized ellipsoid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../3Doperations/repeat_shape.html">Repeat a unit cell</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../3Doperations/voronoi.html">Voronoi polycrystal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../3Doperations/voronoi_gyroid.html">Voronoi gyroid</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../index.html#meshing-and-remeshing">Meshing and remeshing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Mesh/mmg3d.html">Level-set remeshing with mmg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Mesh/mmg_voronoi.html">Level-set remeshing of a Voronoi mesh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Mesh/periodic_gyroid_remesh.html">Periodic gyroid mesh from a STEP file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Mesh/remesh.html">Periodic remeshing</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../index.html#fibres">Fibres</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Fibers/fibers.html">Short fibre composite</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../meshers_backend.html">Volume meshes with Meshers</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../meshers_backend.html#sampled-and-mapped-tpms">Sampled and mapped TPMS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../meshers_backend.html#periodic-foams">Periodic foams</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Documentation.html">Microgen API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../modules.html">Microgen modules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../modules.html#module-microgen.phase">Phase module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../modules.html#module-microgen.field_io">Implicit geometry files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../modules.html#module-microgen.operations">Operations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../modules.html#module-microgen.rve">Rve</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../modules.html#sphere-packing">Sphere packing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../modules.html#module-microgen.tessellation">Tessellation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../modules.html#module-microgen.periodic">Periodic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../modules.html#module-microgen.mesh">Mesh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../modules.html#module-microgen.remesh">Remesh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../modules.html#module-microgen.external">External</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../microgen.shape.html">microgen.shape package</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#shape-microgen-shape">Shape (<code class="xref py py-mod docutils literal notranslate"><span class="pre">microgen.shape</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.Box"><code class="docutils literal notranslate"><span class="pre">Box</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.Capsule"><code class="docutils literal notranslate"><span class="pre">Capsule</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.Cylinder"><code class="docutils literal notranslate"><span class="pre">Cylinder</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.CylindricalTpms"><code class="docutils literal notranslate"><span class="pre">CylindricalTpms</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.Ellipsoid"><code class="docutils literal notranslate"><span class="pre">Ellipsoid</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.ExtrudedPolygon"><code class="docutils literal notranslate"><span class="pre">ExtrudedPolygon</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.GradedInfill"><code class="docutils literal notranslate"><span class="pre">GradedInfill</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.Infill"><code class="docutils literal notranslate"><span class="pre">Infill</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.NormedDistance"><code class="docutils literal notranslate"><span class="pre">NormedDistance</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.Polyhedron"><code class="docutils literal notranslate"><span class="pre">Polyhedron</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.Shape"><code class="docutils literal notranslate"><span class="pre">Shape</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.Sphere"><code class="docutils literal notranslate"><span class="pre">Sphere</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.SphericalTpms"><code class="docutils literal notranslate"><span class="pre">SphericalTpms</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.Spinodoid"><code class="docutils literal notranslate"><span class="pre">Spinodoid</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.Sweep"><code class="docutils literal notranslate"><span class="pre">Sweep</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.Tpms"><code class="docutils literal notranslate"><span class="pre">Tpms</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.VoronoiFoam"><code class="docutils literal notranslate"><span class="pre">VoronoiFoam</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.batch_smooth_union"><code class="docutils literal notranslate"><span class="pre">batch_smooth_union()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.from_field"><code class="docutils literal notranslate"><span class="pre">from_field()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.new_geometry"><code class="docutils literal notranslate"><span class="pre">new_geometry()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#basic-geometry-microgen-shape-shape">Basic Geometry (<code class="xref py py-mod docutils literal notranslate"><span class="pre">microgen.shape.shape</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.shape.Shape"><code class="docutils literal notranslate"><span class="pre">Shape</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.shape.ShellCreationError"><code class="docutils literal notranslate"><span class="pre">ShellCreationError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#box-microgen-shape-box">Box (<code class="xref py py-mod docutils literal notranslate"><span class="pre">microgen.shape.box</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.box.Box"><code class="docutils literal notranslate"><span class="pre">Box</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#capsule-microgen-shape-capsule">Capsule (<code class="xref py py-mod docutils literal notranslate"><span class="pre">microgen.shape.capsule</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.capsule.Capsule"><code class="docutils literal notranslate"><span class="pre">Capsule</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#cylinder-microgen-shape-cylinder">Cylinder (<code class="xref py py-mod docutils literal notranslate"><span class="pre">microgen.shape.cylinder</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.cylinder.Cylinder"><code class="docutils literal notranslate"><span class="pre">Cylinder</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#ellipsoid-microgen-shape-ellipsoid">Ellipsoid (<code class="xref py py-mod docutils literal notranslate"><span class="pre">microgen.shape.ellipsoid</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.ellipsoid.Ellipsoid"><code class="docutils literal notranslate"><span class="pre">Ellipsoid</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#extruded-polygon-microgen-shape-extruded-polygon">Extruded Polygon (<code class="xref py py-mod docutils literal notranslate"><span class="pre">microgen.shape.extruded_polygon</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.extruded_polygon.ExtrudedPolygon"><code class="docutils literal notranslate"><span class="pre">ExtrudedPolygon</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#polyhedron-microgen-shape-polyhedron">Polyhedron (<code class="xref py py-mod docutils literal notranslate"><span class="pre">microgen.shape.polyhedron</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.polyhedron.Polyhedron"><code class="docutils literal notranslate"><span class="pre">Polyhedron</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.polyhedron.read_obj"><code class="docutils literal notranslate"><span class="pre">read_obj()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#sphere-microgen-shape-sphere">Sphere (<code class="xref py py-mod docutils literal notranslate"><span class="pre">microgen.shape.sphere</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.sphere.Sphere"><code class="docutils literal notranslate"><span class="pre">Sphere</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#tpms-microgen-shape-tpms">TPMS (<code class="xref py py-mod docutils literal notranslate"><span class="pre">microgen.shape.tpms</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.tpms.CylindricalTpms"><code class="docutils literal notranslate"><span class="pre">CylindricalTpms</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.tpms.GradedInfill"><code class="docutils literal notranslate"><span class="pre">GradedInfill</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.tpms.Infill"><code class="docutils literal notranslate"><span class="pre">Infill</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.tpms.ShellCreationError"><code class="docutils literal notranslate"><span class="pre">ShellCreationError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.tpms.SphericalTpms"><code class="docutils literal notranslate"><span class="pre">SphericalTpms</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.tpms.Sweep"><code class="docutils literal notranslate"><span class="pre">Sweep</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.tpms.Tpms"><code class="docutils literal notranslate"><span class="pre">Tpms</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.voronoi_foam.VoronoiFoam"><code class="docutils literal notranslate"><span class="pre">VoronoiFoam</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#implicit-operations-microgen-shape-implicit-ops">Implicit Operations (<code class="xref py py-mod docutils literal notranslate"><span class="pre">microgen.shape.implicit_ops</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.implicit_ops.batch_smooth_union"><code class="docutils literal notranslate"><span class="pre">batch_smooth_union()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.implicit_ops.blend"><code class="docutils literal notranslate"><span class="pre">blend()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.implicit_ops.box"><code class="docutils literal notranslate"><span class="pre">box()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.implicit_ops.complement"><code class="docutils literal notranslate"><span class="pre">complement()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.implicit_ops.difference"><code class="docutils literal notranslate"><span class="pre">difference()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.implicit_ops.from_field"><code class="docutils literal notranslate"><span class="pre">from_field()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.implicit_ops.intersection"><code class="docutils literal notranslate"><span class="pre">intersection()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.implicit_ops.normalize_to_sdf"><code class="docutils literal notranslate"><span class="pre">normalize_to_sdf()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.implicit_ops.repeat"><code class="docutils literal notranslate"><span class="pre">repeat()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.implicit_ops.shell"><code class="docutils literal notranslate"><span class="pre">shell()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.implicit_ops.smooth_difference"><code class="docutils literal notranslate"><span class="pre">smooth_difference()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.implicit_ops.smooth_intersection"><code class="docutils literal notranslate"><span class="pre">smooth_intersection()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.implicit_ops.smooth_union"><code class="docutils literal notranslate"><span class="pre">smooth_union()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.implicit_ops.union"><code class="docutils literal notranslate"><span class="pre">union()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.surface_functions.fischer_koch_s"><code class="docutils literal notranslate"><span class="pre">fischer_koch_s()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.surface_functions.gyroid"><code class="docutils literal notranslate"><span class="pre">gyroid()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.surface_functions.honeycomb"><code class="docutils literal notranslate"><span class="pre">honeycomb()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.surface_functions.honeycomb_gyroid"><code class="docutils literal notranslate"><span class="pre">honeycomb_gyroid()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.surface_functions.honeycomb_lidinoid"><code class="docutils literal notranslate"><span class="pre">honeycomb_lidinoid()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.surface_functions.honeycomb_schoen_iwp"><code class="docutils literal notranslate"><span class="pre">honeycomb_schoen_iwp()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.surface_functions.honeycomb_schwarz_d"><code class="docutils literal notranslate"><span class="pre">honeycomb_schwarz_d()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.surface_functions.honeycomb_schwarz_p"><code class="docutils literal notranslate"><span class="pre">honeycomb_schwarz_p()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.surface_functions.lidinoid"><code class="docutils literal notranslate"><span class="pre">lidinoid()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.surface_functions.neovius"><code class="docutils literal notranslate"><span class="pre">neovius()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.surface_functions.pmy"><code class="docutils literal notranslate"><span class="pre">pmy()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.surface_functions.schoen_frd"><code class="docutils literal notranslate"><span class="pre">schoen_frd()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.surface_functions.schoen_iwp"><code class="docutils literal notranslate"><span class="pre">schoen_iwp()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.surface_functions.schwarz_d"><code class="docutils literal notranslate"><span class="pre">schwarz_d()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.surface_functions.schwarz_p"><code class="docutils literal notranslate"><span class="pre">schwarz_p()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.html#microgen.shape.surface_functions.split_p"><code class="docutils literal notranslate"><span class="pre">split_p()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../microgen.shape.strut_lattice.html">microgen.shape.strut_lattice subpackage</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.strut_lattice.html#abstract-lattice-microgen-shape-strut-lattice-abstract-lattice">Abstract Lattice (<code class="xref py py-mod docutils literal notranslate"><span class="pre">microgen.shape.strut_lattice.abstract_lattice</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.strut_lattice.html#microgen.shape.strut_lattice.abstract_lattice.AbstractLattice"><code class="docutils literal notranslate"><span class="pre">AbstractLattice</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.strut_lattice.html#body-centered-cubic-microgen-shape-strut-lattice-body-centered-cubic">Body Centered Cubic (<code class="xref py py-mod docutils literal notranslate"><span class="pre">microgen.shape.strut_lattice.body_centered_cubic</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.strut_lattice.html#microgen.shape.strut_lattice.body_centered_cubic.BodyCenteredCubic"><code class="docutils literal notranslate"><span class="pre">BodyCenteredCubic</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.strut_lattice.html#cubic-microgen-shape-strut-lattice-cubic">Cubic (<code class="xref py py-mod docutils literal notranslate"><span class="pre">microgen.shape.strut_lattice.cubic</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.strut_lattice.html#microgen.shape.strut_lattice.cubic.Cubic"><code class="docutils literal notranslate"><span class="pre">Cubic</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.strut_lattice.html#cuboctahedron-microgen-shape-strut-lattice-cuboctahedron">Cuboctahedron (<code class="xref py py-mod docutils literal notranslate"><span class="pre">microgen.shape.strut_lattice.cuboctahedron</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.strut_lattice.html#microgen.shape.strut_lattice.cuboctahedron.Cuboctahedron"><code class="docutils literal notranslate"><span class="pre">Cuboctahedron</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.strut_lattice.html#custom-lattice-microgen-shape-strut-lattice-custom-lattice">Custom Lattice (<code class="xref py py-mod docutils literal notranslate"><span class="pre">microgen.shape.strut_lattice.custom_lattice</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.strut_lattice.html#microgen.shape.strut_lattice.custom_lattice.CustomLattice"><code class="docutils literal notranslate"><span class="pre">CustomLattice</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.strut_lattice.html#diamond-microgen-shape-strut-lattice-diamond">Diamond (<code class="xref py py-mod docutils literal notranslate"><span class="pre">microgen.shape.strut_lattice.diamond</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.strut_lattice.html#microgen.shape.strut_lattice.diamond.Diamond"><code class="docutils literal notranslate"><span class="pre">Diamond</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.strut_lattice.html#face-centered-cubic-microgen-shape-strut-lattice-face-centered-cubic">Face Centered Cubic (<code class="xref py py-mod docutils literal notranslate"><span class="pre">microgen.shape.strut_lattice.face_centered_cubic</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.strut_lattice.html#microgen.shape.strut_lattice.face_centered_cubic.FaceCenteredCubic"><code class="docutils literal notranslate"><span class="pre">FaceCenteredCubic</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.strut_lattice.html#octahedron-microgen-shape-strut-lattice-octahedron">Octahedron (<code class="xref py py-mod docutils literal notranslate"><span class="pre">microgen.shape.strut_lattice.octahedron</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.strut_lattice.html#microgen.shape.strut_lattice.octahedron.Octahedron"><code class="docutils literal notranslate"><span class="pre">Octahedron</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.strut_lattice.html#octet-truss-microgen-shape-strut-lattice-octet-truss">Octet-truss (<code class="xref py py-mod docutils literal notranslate"><span class="pre">microgen.shape.strut_lattice.octet_truss</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.strut_lattice.html#microgen.shape.strut_lattice.octet_truss.OctetTruss"><code class="docutils literal notranslate"><span class="pre">OctetTruss</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.strut_lattice.html#rhombic-cuboctahedron-microgen-shape-strut-lattice-rhombic-cuboctahedron">Rhombic Cuboctahedron (<code class="xref py py-mod docutils literal notranslate"><span class="pre">microgen.shape.strut_lattice.rhombic_cuboctahedron</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.strut_lattice.html#microgen.shape.strut_lattice.rhombic_cuboctahedron.RhombicCuboctahedron"><code class="docutils literal notranslate"><span class="pre">RhombicCuboctahedron</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.strut_lattice.html#rhombic-dodecahedron-microgen-shape-strut-lattice-rhombic-dodecahedron">Rhombic Dodecahedron (<code class="xref py py-mod docutils literal notranslate"><span class="pre">microgen.shape.strut_lattice.rhombic_dodecahedron</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.strut_lattice.html#microgen.shape.strut_lattice.rhombic_dodecahedron.RhombicDodecahedron"><code class="docutils literal notranslate"><span class="pre">RhombicDodecahedron</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.strut_lattice.html#truncated-cube-microgen-shape-strut-lattice-truncated-cube">Truncated Cube (<code class="xref py py-mod docutils literal notranslate"><span class="pre">microgen.shape.strut_lattice.truncated_cube</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.strut_lattice.html#microgen.shape.strut_lattice.truncated_cube.TruncatedCube"><code class="docutils literal notranslate"><span class="pre">TruncatedCube</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.strut_lattice.html#truncated-cuboctahedron-microgen-shape-strut-lattice-truncated-cuboctahedron">Truncated Cuboctahedron (<code class="xref py py-mod docutils literal notranslate"><span class="pre">microgen.shape.strut_lattice.truncated_cuboctahedron</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.strut_lattice.html#microgen.shape.strut_lattice.truncated_cuboctahedron.TruncatedCuboctahedron"><code class="docutils literal notranslate"><span class="pre">TruncatedCuboctahedron</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.strut_lattice.html#truncated-octahedron-microgen-shape-strut-lattice-truncated-octahedron">Truncated Octahedron (<code class="xref py py-mod docutils literal notranslate"><span class="pre">microgen.shape.strut_lattice.truncated_octahedron</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../microgen.shape.strut_lattice.html#microgen.shape.strut_lattice.truncated_octahedron.TruncatedOctahedron"><code class="docutils literal notranslate"><span class="pre">TruncatedOctahedron</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog.html">Changelog</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../changelog.html#unreleased">Unreleased</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#added">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#changed">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#removed">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#to-improve">To improve</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../changelog.html#b1-2026-05-13">2.0.0b1 - 2026-05-13</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id1">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id2">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id3">Removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#fixed">Fixed</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../changelog.html#migrating-from-1-x">Migrating from 1.x</a></li>
+</ul>
+</li>
+</ul>
+
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #24445C" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">microgen</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Examples</a></li>
+      <li class="breadcrumb-item active">Graded Laguerre foam</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/examples/Lattices/graded_foam.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <div class="sphx-glr-download-link-note admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="#sphx-glr-download-examples-lattices-graded-foam-py"><span class="std std-ref">Go to the end</span></a>
+to download the full example code.</p>
+</div>
+<section class="sphx-glr-example-title" id="graded-laguerre-foam">
+<span id="sphx-glr-examples-lattices-graded-foam-py"></span><h1>Graded Laguerre foam<a class="headerlink" href="#graded-laguerre-foam" title="Link to this heading"></a></h1>
+<p>Pores grow from left to right along x. The two ends are bounded so the
+fine and coarse regions stay separate. Across y and z the block repeats,
+with each cut strut continuing on the opposite face.</p>
+<img alt="Graded foam with open sides that repeat across the width and height." src="../../_images/graded_foam.png" />
+<p>Start with a particle size distribution (PSD) by number. FIRE separates
+the spheres. Each sphere then owns the points where squared distance to
+its center minus squared radius is smallest. Thicken the edges shared by
+these Laguerre cells to make the foam.</p>
+<img alt="The same graded block as packed spheres, Laguerre cells and struts." src="../../_images/foam_stages.png" />
+<p>Purple marks the smallest spheres and yellow the largest. Each cell has
+the color of its sphere. Spheres and cells that cross a periodic face
+reappear on the opposite side. The rendering separates the cells slightly
+to show their faces. In the model they fill the entire box.</p>
+<p>The sphere packing occupies 43% of the box. At a strut diameter of
+0.038, the foam occupies about 12.4%. Cutting the mesh into three equal
+lengths gives solid fractions of 20.1%, 10.3% and 6.9% from left to right
+at a resolution of 720 intervals along x.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">from</span><span class="w"> </span><span class="nn">argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">ArgumentParser</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">pyvista</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pv</span><span class="w">
+</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">microgen</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-microgen sphx-glr-backref-type-py-class reference internal" href="../../modules.html#microgen.rve.Rve" title="microgen.Rve"><span class="n">Rve</span></a><span class="p">,</span> <span class="n">Tessellation</span><span class="p">,</span> <span class="n">pack_spheres</span><span class="w">
+</span><span class="w">
+</span><span class="n">DEFAULT_PERIODIC</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="s2">yz</span><span class="s2">&quot;</span><span class="w">
+</span></pre></div></div>
+<p>A uniform PSD spans 1 ± spread. For a lognormal PSD, spread is the
+standard deviation of log radius. Set it to zero for equal spheres.
+Replace sizes with measured radii to use a custom distribution.
+The fraction scales all radii together and keeps their ratios.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">graded_foam</span><span class="p">(</span><span class="w">
+</span>    <span class="n">count</span><span class="o">=</span><span class="mi">216</span><span class="p">,</span><span class="w">
+</span>    <span class="n">psd</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">uniform</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="n">spread</span><span class="o">=</span><span class="mf">0.55</span><span class="p">,</span><span class="w">
+</span>    <span class="n">fraction</span><span class="o">=</span><span class="mf">0.43</span><span class="p">,</span><span class="w">
+</span>    <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="w">
+</span>    <span class="n">periodic</span><span class="o">=</span><span class="n">DEFAULT_PERIODIC</span><span class="p">,</span><span class="w">
+</span>    <span class="n">grade</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">x</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="n">thickness</span><span class="o">=</span><span class="mf">0.038</span><span class="p">,</span><span class="w">
+</span>    <span class="n">blend</span><span class="o">=</span><span class="mf">0.032</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Build the packing and foam so either can be inspected or exported.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="k">if</span> <span class="n">psd</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;</span><span class="s2">uniform</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">lognormal</span><span class="s2">&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="n">spread</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span><span class="w">
+</span>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Choose uniform or lognormal and a nonnegative spread</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="k">if</span> <span class="n">psd</span> <span class="o">==</span> <span class="s2">&quot;</span><span class="s2">uniform</span><span class="s2">&quot;</span> <span class="ow">and</span> <span class="n">spread</span> <span class="o">&gt;</span><span class="o">=</span> <span class="mi">1</span><span class="p">:</span><span class="w">
+</span>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Uniform spread must be less than one</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="c1"># Keep the size sample fixed when changing the packing seed.</span><span class="w">
+</span>    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span><span class="w">
+</span>    <span class="k">if</span> <span class="n">psd</span> <span class="o">==</span> <span class="s2">&quot;</span><span class="s2">uniform</span><span class="s2">&quot;</span><span class="p">:</span><span class="w">
+</span>        <span class="n">sizes</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">spread</span><span class="p">,</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">spread</span><span class="p">,</span> <span class="n">count</span><span class="p">)</span><span class="w">
+</span>    <span class="k">else</span><span class="p">:</span><span class="w">
+</span>        <span class="n">sizes</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">lognormal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">spread</span><span class="p">,</span> <span class="n">count</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="k">if</span> <span class="n">periodic</span> <span class="o">!=</span> <span class="s2">&quot;</span><span class="s2">none</span><span class="s2">&quot;</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">set</span><span class="p">(</span><span class="n">periodic</span><span class="p">)</span> <span class="o">&lt;</span><span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">xyz</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Use none or a combination of x, y and z for periodic</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">box</span> <span class="o">=</span> <a class="sphx-glr-backref-module-microgen sphx-glr-backref-type-py-class reference internal" href="../../modules.html#microgen.rve.Rve" title="microgen.Rve"><span class="n">Rve</span></a><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="p">,</span> <span class="n">pbc</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="n">axis</span> <span class="ow">in</span> <span class="n">periodic</span> <span class="k">for</span> <span class="n">axis</span> <span class="ow">in</span> <span class="s2">&quot;</span><span class="s2">xyz</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="k">if</span> <span class="n">grade</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;</span><span class="s2">none</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">x</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">z</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Choose none, x, y or z for grade</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">axis</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">grade</span> <span class="o">==</span> <span class="s2">&quot;</span><span class="s2">none</span><span class="s2">&quot;</span> <span class="k">else</span> <span class="s2">&quot;</span><span class="s2">xyz</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">grade</span><span class="p">)</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-microgen sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../modules.html#microgen.packing.SpherePacking" title="microgen.SpherePacking"><span class="n">spheres</span></a> <span class="o">=</span> <span class="n">pack_spheres</span><span class="p">(</span><span class="w">
+</span>        <span class="n">box</span><span class="p">,</span><span class="w">
+</span>        <span class="n">sizes</span><span class="p">,</span><span class="w">
+</span>        <span class="n">volume_fraction</span><span class="o">=</span><span class="n">fraction</span><span class="p">,</span><span class="w">
+</span>        <span class="n">grading_axis</span><span class="o">=</span><span class="n">axis</span><span class="p">,</span><span class="w">
+</span>        <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span>    <span class="n">cells</span> <span class="o">=</span> <a class="sphx-glr-backref-module-microgen sphx-glr-backref-type-py-method reference internal" href="../../modules.html#microgen.tessellation.Tessellation.from_spheres" title="microgen.Tessellation.from_spheres"><span class="n">Tessellation</span><span class="o">.</span><span class="n">from_spheres</span></a><span class="p">(</span><a class="sphx-glr-backref-module-microgen sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../modules.html#microgen.packing.SpherePacking" title="microgen.SpherePacking"><span class="n">spheres</span></a><span class="o">.</span><span class="n">centers</span><span class="p">,</span> <a class="sphx-glr-backref-module-microgen sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../modules.html#microgen.packing.SpherePacking" title="microgen.SpherePacking"><span class="n">spheres</span></a><span class="o">.</span><span class="n">radii</span><span class="p">,</span> <span class="n">box</span><span class="p">)</span><span class="w">
+</span>    <span class="k">return</span> <a class="sphx-glr-backref-module-microgen sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../modules.html#microgen.packing.SpherePacking" title="microgen.SpherePacking"><span class="n">spheres</span></a><span class="p">,</span> <span class="n">cells</span><span class="o">.</span><span class="n">open_cell_foam</span><span class="p">(</span><span class="n">strut_radius</span><span class="o">=</span><span class="n">thickness</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">blend</span><span class="o">=</span><span class="n">blend</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>The default <code class="docutils literal notranslate"><span class="pre">periodic=&quot;yz&quot;</span></code> applies to both the packing and the
+Laguerre cells. Only the two x ends have struts along the wall edges.
+Use <code class="docutils literal notranslate"><span class="pre">periodic=&quot;none&quot;</span></code> for a block bounded on all six faces.
+With <code class="docutils literal notranslate"><span class="pre">periodic=&quot;xyz&quot;</span></code> the smallest spheres start at both ends and the
+largest in the middle. FIRE can move spheres across the initial layers.</p>
+<p>The packing fraction measures the spheres. The foam’s relative density
+is the solid volume of the struts divided by the box volume. Increase
+thickness to raise it or increase count to make smaller pores. Check
+the density at a finer resolution before using it for design.</p>
+<p>Keeping the packing fixed and increasing the diameter from 0.038 to
+0.055 raises the measured solid fraction from 12.4% to 20.8% at 540
+intervals along x. Short struts can merge as they thicken.</p>
+<img alt="Thicker struts close some of the windows at the fine end." src="../../_images/foam_thicker.png" />
+<p>With the original diameter and all three axes periodic, the pore sizes
+rise toward the middle and fall again. Struts crossing a face continue
+on the opposite face.</p>
+<img alt="Fully periodic foam with small pores at both ends." src="../../_images/foam_periodic.png" />
+<p>The following preview uses a coarser grid to keep the gallery responsive.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">if</span> <span class="n">pv</span><span class="o">.</span><span class="n">BUILDING_GALLERY</span><span class="p">:</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-microgen sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../modules.html#microgen.packing.SpherePacking" title="microgen.SpherePacking"><span class="n">spheres</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-microgen sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../microgen.shape.html#microgen.shape.voronoi_foam.VoronoiFoam" title="microgen.VoronoiFoam"><span class="n">foam</span></a> <span class="o">=</span> <span class="n">graded_foam</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>    <span class="n">surface</span> <span class="o">=</span> <a class="sphx-glr-backref-module-microgen sphx-glr-backref-type-py-method reference internal" href="../../microgen.shape.html#microgen.shape.voronoi_foam.VoronoiFoam.generate_surface_mesh" title="microgen.VoronoiFoam.generate_surface_mesh"><span class="n">foam</span><span class="o">.</span><span class="n">generate_surface_mesh</span></a><span class="p">(</span><span class="n">resolution</span><span class="o">=</span><span class="mi">360</span><span class="p">)</span><span class="w">
+</span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Foam relative density </span><span class="si">{</span><span class="n">surface</span><span class="o">.</span><span class="n">volume</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">np</span><span class="o">.</span><span class="n">prod</span><span class="p">(</span><a class="sphx-glr-backref-module-microgen sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../modules.html#microgen.packing.SpherePacking" title="microgen.SpherePacking"><span class="n">spheres</span></a><span class="o">.</span><span class="n">rve</span><span class="o">.</span><span class="n">dim</span><span class="p">)</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">surface</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">#a6bac9</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">smooth_shading</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_graded_foam_001.png" srcset="../../_images/sphx_glr_graded_foam_001.png" alt="graded foam" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Foam relative density 12.3%
+</pre></div>
+</div>
+<p>Run the script with <code class="docutils literal notranslate"><span class="pre">--help</span></code> for the export controls. For example, try
+<code class="docutils literal notranslate"><span class="pre">--psd</span> <span class="pre">lognormal</span> <span class="pre">--spread</span> <span class="pre">0.22</span> <span class="pre">--periodic</span> <span class="pre">yz</span> <span class="pre">--thickness</span> <span class="pre">0.045</span></code>.
+Use <code class="docutils literal notranslate"><span class="pre">--grade</span> <span class="pre">none</span></code> to compare against an ungraded packing.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;</span><span class="s2">__main__</span><span class="s2">&quot;</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">pv</span><span class="o">.</span><span class="n">BUILDING_GALLERY</span><span class="p">:</span><span class="w">
+</span>    <span class="n">parser</span> <span class="o">=</span> <span class="n">ArgumentParser</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="vm">__doc__</span><span class="p">)</span><span class="w">
+</span>    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">--count</span><span class="s2">&quot;</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mi">216</span><span class="p">)</span><span class="w">
+</span>    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">--seed</span><span class="s2">&quot;</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">FIRE initialization seed</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">--psd</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">uniform</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">lognormal</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">uniform</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">--spread</span><span class="s2">&quot;</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mf">0.55</span><span class="p">)</span><span class="w">
+</span>    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">--fraction</span><span class="s2">&quot;</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mf">0.43</span><span class="p">)</span><span class="w">
+</span>    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="w">
+</span>        <span class="s2">&quot;</span><span class="s2">--periodic</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>        <span class="n">default</span><span class="o">=</span><span class="n">DEFAULT_PERIODIC</span><span class="p">,</span><span class="w">
+</span>        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Periodic axes (default: </span><span class="si">%(default)s</span><span class="s2">). Use none for hard walls.</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span>    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">--grade</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">none</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">x</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">y</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">z</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">x</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">--thickness</span><span class="s2">&quot;</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mf">0.038</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Strut diameter</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">--blend</span><span class="s2">&quot;</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mf">0.032</span><span class="p">)</span><span class="w">
+</span>    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">--resolution</span><span class="s2">&quot;</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mi">540</span><span class="p">)</span><span class="w">
+</span>    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">--output</span><span class="s2">&quot;</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">Path</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">graded_foam.stl</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="n">options</span> <span class="o">=</span> <span class="nb">vars</span><span class="p">(</span><span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="n">output</span> <span class="o">=</span> <span class="n">options</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">output</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">resolution</span> <span class="o">=</span> <span class="n">options</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">resolution</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-microgen sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../modules.html#microgen.packing.SpherePacking" title="microgen.SpherePacking"><span class="n">spheres</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-microgen sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../microgen.shape.html#microgen.shape.voronoi_foam.VoronoiFoam" title="microgen.VoronoiFoam"><span class="n">foam</span></a> <span class="o">=</span> <span class="n">graded_foam</span><span class="p">(</span><span class="o">*</span><span class="o">*</span><span class="n">options</span><span class="p">)</span><span class="w">
+</span>    <span class="n">surface</span> <span class="o">=</span> <a class="sphx-glr-backref-module-microgen sphx-glr-backref-type-py-method reference internal" href="../../microgen.shape.html#microgen.shape.voronoi_foam.VoronoiFoam.generate_surface_mesh" title="microgen.VoronoiFoam.generate_surface_mesh"><span class="n">foam</span><span class="o">.</span><span class="n">generate_surface_mesh</span></a><span class="p">(</span><span class="n">resolution</span><span class="o">=</span><span class="n">resolution</span><span class="p">)</span><span class="w">
+</span>    <span class="n">surface</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">output</span><span class="p">)</span><span class="w">
+</span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Sphere packing fraction </span><span class="si">{</span><a class="sphx-glr-backref-module-microgen sphx-glr-backref-type-py-property reference internal" href="../../modules.html#microgen.packing.SpherePacking.volume_fraction" title="microgen.SpherePacking.volume_fraction"><span class="n">spheres</span><span class="o">.</span><span class="n">volume_fraction</span></a><span class="si">:</span><span class="s2">.2%</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Foam relative density </span><span class="si">{</span><span class="n">surface</span><span class="o">.</span><span class="n">volume</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">np</span><span class="o">.</span><span class="n">prod</span><span class="p">(</span><a class="sphx-glr-backref-module-microgen sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../modules.html#microgen.packing.SpherePacking" title="microgen.SpherePacking"><span class="n">spheres</span></a><span class="o">.</span><span class="n">rve</span><span class="o">.</span><span class="n">dim</span><span class="p">)</span><span class="si">:</span><span class="s2">.2%</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 3.958 seconds)</p>
+<div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-examples-lattices-graded-foam-py">
+<div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/3aefebffa7e57fd4ecf82a6546ec736f/graded_foam.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">graded_foam.ipynb</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-python docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/97982f23307ba6f63b672445e84ffa8d/graded_foam.py"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Python</span> <span class="pre">source</span> <span class="pre">code:</span> <span class="pre">graded_foam.py</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-zip docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/c5b6f6a9f974e42d3b8a69f4beba7a8e/graded_foam.zip"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">zipped:</span> <span class="pre">graded_foam.zip</span></code></a></p>
+</div>
+</div>
+<p class="sphx-glr-signature"><a class="reference external" href="https://sphinx-gallery.github.io">Gallery generated by Sphinx-Gallery</a></p>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="custom_auxetic_lattice.html" class="btn btn-neutral float-left" title="Custom auxetic lattice" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="honeycomb.html" class="btn btn-neutral float-right" title="Honeycomb" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022-2026, 3MAH development team.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
